@@ -1,0 +1,783 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Menu, X, Smartphone, Globe, GraduationCap, BookOpen, Heart, 
+  Mail, Phone, MapPin, Link as LinkIcon, ArrowDown, ChevronRight,
+  Youtube, Linkedin, Facebook, MessageCircle, ExternalLink, Star
+} from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  // Smooth scroll to section
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setActiveSection(sectionId);
+      setIsMenuOpen(false);
+    }
+  };
+
+  // Update active section on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ['home', 'apps', 'sites', 'courses', 'ebooks', 'life', 'contact'];
+      let currentSection = 'home';
+      
+      sections.forEach(sectionId => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= window.innerHeight/2 && rect.bottom >= 0) {
+            currentSection = sectionId;
+          }
+        }
+      });
+      
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Mock data with professional images
+  const projects = {
+    apps: [
+      {
+        id: 1,
+        title: "Finanças Inteligentes",
+        description: "App para controle financeiro pessoal com IA integrada",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=App+Financeiro",
+        tech: ["React Native", "TensorFlow.js", "Firebase"]
+      },
+      {
+        id: 2,
+        title: "EcoTrack",
+        description: "Monitoramento de pegada de carbono e sugestões sustentáveis",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=EcoTrack",
+        tech: ["Flutter", "Node.js", "MongoDB"]
+      }
+    ],
+    sites: [
+      {
+        id: 1,
+        title: "Portfólio Interativo",
+        description: "Meu portfólio pessoal com animações 3D e experiência imersiva",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=Portfólio",
+        tech: ["React", "Three.js", "TailwindCSS"]
+      },
+      {
+        id: 2,
+        title: "MercadoLocal",
+        description: "Plataforma de comércio local para pequenos produtores",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=MercadoLocal",
+        tech: ["Next.js", "Stripe API", "PostgreSQL"]
+      }
+    ],
+    courses: [
+      {
+        id: 1,
+        title: "Desenvolvimento Web do Zero",
+        description: "Curso completo de desenvolvimento frontend e backend",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=Curso+Web",
+        duration: "40 horas",
+        level: "Iniciante"
+      },
+      {
+        id: 2,
+        title: "Data Science para Negócios",
+        description: "Análise de dados aplicada à tomada de decisões estratégicas",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=Data+Science",
+        duration: "30 horas",
+        level: "Intermediário"
+      }
+    ],
+    ebooks: [
+      {
+        id: 1,
+        title: "Libertação Financeira",
+        description: "Guia prático para independência financeira sem investimentos complexos",
+        cover: "https://placehold.co/300x450/1e293b/64748b?text=Ebook+Financeiro",
+        pages: 180
+      },
+      {
+        id: 2,
+        title: "Minimalismo Digital",
+        description: "Como simplificar sua vida digital e aumentar produtividade",
+        cover: "https://placehold.co/300x450/1e293b/64748b?text=Minimalismo",
+        pages: 150
+      }
+    ],
+    life: [
+      {
+        year: 2023,
+        title: "Jornada de Autonomia",
+        description: "Transformando conhecimento em liberdade financeira e profissional",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=Jornada+Autonomia"
+      },
+      {
+        year: 2022,
+        title: "Trabalhe Onde Quiser",
+        description: "Desenvolvendo soluções que permitem trabalhar de qualquer lugar do mundo",
+        image: "https://placehold.co/600x400/1e293b/64748b?text=Trabalhe+Onde+Quiser"
+      }
+    ]
+  };
+
+  // Contact information
+  const contactInfo = {
+    whatsapp: "244 951702823",
+    facebook: "https://www.facebook.com/profile.php?id=61583377273416",
+    youtube: "https://www.youtube.com/@GranaSemTerno",
+    linkedin: "https://www.linkedin.com/in/sim%C3%A3o-daniel-mbulo-b71a53363"
+  };
+
+  // Social media links
+  const socialLinks = [
+    { name: "YouTube", icon: Youtube, url: contactInfo.youtube },
+    { name: "LinkedIn", icon: Linkedin, url: contactInfo.linkedin },
+    { name: "Facebook", icon: Facebook, url: contactInfo.facebook },
+    { name: "WhatsApp", icon: MessageCircle, url: `https://wa.me/${contactInfo.whatsapp.replace(/\s+/g, '')}` }
+  ];
+
+  // Animation configuration for the floating stars
+  const floatVariants = {
+    initial: { y: 0 },
+    animate: {
+      y: [-10, 10, -10],
+      transition: {
+        duration: 15,
+        repeat: Infinity,
+        ease: "easeInOut"
+      }
+    }
+  };
+
+  return (
+    <div className="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="fixed w-full bg-slate-950/80 backdrop-blur-md z-50 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16 items-center">
+            <div 
+              className="flex items-center space-x-2 cursor-pointer"
+              onClick={() => scrollToSection('home')}
+            >
+              <div className="bg-amber-500 text-slate-900 rounded-lg p-1.5">
+                <span className="font-bold text-xl">G$T</span>
+              </div>
+              <span className="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+                GRANA SEM TERNO
+              </span>
+            </div>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex space-x-8">
+              {['home', 'apps', 'sites', 'courses', 'ebooks', 'life', 'contact'].map((section) => (
+                <button
+                  key={section}
+                  onClick={() => scrollToSection(section)}
+                  className={`relative px-1 py-2 font-medium transition-all duration-300 ${
+                    activeSection === section
+                      ? 'text-amber-400 after:content-[""] after:absolute after:-bottom-0.5 after:left-0 after:w-full after:h-0.5 after:bg-amber-400'
+                      : 'text-slate-300 hover:text-amber-300'
+                  }`}
+                >
+                  {section === 'home' ? 'Início' : section.charAt(0).toUpperCase() + section.slice(1)}
+                </button>
+              ))}
+            </div>
+            
+            {/* Mobile menu button */}
+            <div className="md:hidden">
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-slate-900 border-t border-slate-800 py-4">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <div className="grid grid-cols-2 gap-2">
+                {['home', 'apps', 'sites', 'courses', 'ebooks', 'life', 'contact'].map((section) => (
+                  <button
+                    key={section}
+                    onClick={() => scrollToSection(section)}
+                    className={`block py-2 px-3 rounded-lg font-medium text-left transition-colors ${
+                      activeSection === section
+                        ? 'bg-amber-500/10 text-amber-400'
+                        : 'text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    {section === 'home' ? 'Início' : section.charAt(0).toUpperCase() + section.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section with animated floating stars */}
+      <section id="home" className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center relative overflow-hidden">
+        {/* Animated floating stars */}
+        <motion.div 
+          className="absolute inset-0 pointer-events-none"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          {[...Array(15)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute text-amber-400"
+              style={{
+                top: `${Math.random() * 100}%`,
+                left: `${Math.random() * 100}%`,
+                fontSize: `${Math.random() * 20 + 10}px`,
+                opacity: Math.random() * 0.7 + 0.3
+              }}
+              variants={floatVariants}
+              initial="initial"
+              animate="animate"
+            >
+              <Star />
+            </motion.div>
+          ))}
+        </motion.div>
+        
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 mb-6">
+              <span className="text-amber-400 font-medium flex items-center justify-center">
+                <Heart className="mr-2" size={16} />
+                Criando valor sem formalidades
+              </span>
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+              Trabalhe Onde Quiser
+            </h1>
+            <p className="text-xl md:text-2xl text-slate-300 mb-10 max-w-3xl mx-auto">
+              Tecnologia, finanças e liberdade para construir sua vida sem limites
+            </p>
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <button
+                onClick={() => scrollToSection('life')}
+                className="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold py-4 px-8 rounded-xl text-lg transition-all duration-300 shadow-lg shadow-amber-500/30 flex items-center mx-auto"
+              >
+                Conheça minha jornada
+                <ArrowDown className="ml-2" size={20} />
+              </button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Apps Section */}
+      <section id="apps" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-6 mx-auto">
+              <Smartphone className="text-amber-400" size={32} />
+            </div>
+            <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+              Soluções Profissionais
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Aplicativos que resolvem problemas reais com elegância e simplicidade
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {projects.apps.map((app, index) => (
+              <motion.div
+                key={app.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -10 }}
+                className="bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 shadow-xl"
+              >
+                <div className="h-64 overflow-hidden">
+                  <img 
+                    src={app.image} 
+                    alt={app.title}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-amber-400 mb-2">{app.title}</h3>
+                  <p className="text-slate-300 mb-4">{app.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {app.tech.map((tech, idx) => (
+                      <span 
+                        key={idx}
+                        className="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <button className="text-amber-400 font-medium flex items-center group">
+                    Ver detalhes
+                    <ChevronRight className="ml-1 transform group-hover:translate-x-1 transition-transform" size={18} />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sites Section */}
+      <section id="sites" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-6 mx-auto">
+              <Globe className="text-amber-400" size={32} />
+            </div>
+            <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+              Sites que Criei
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Experiências digitais que transformam visitantes em usuários engajados
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {projects.sites.map((site, index) => (
+              <motion.div
+                key={site.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -10 }}
+                className="bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 shadow-xl"
+              >
+                <div className="h-64 overflow-hidden">
+                  <img 
+                    src={site.image} 
+                    alt={site.title}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-amber-400 mb-2">{site.title}</h3>
+                  <p className="text-slate-300 mb-4">{site.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {site.tech.map((tech, idx) => (
+                      <span 
+                        key={idx}
+                        className="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <button className="text-amber-400 font-medium flex items-center group">
+                    Acessar projeto
+                    <ChevronRight className="ml-1 transform group-hover:translate-x-1 transition-transform" size={18} />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Courses & Ebooks Section */}
+      <section id="courses" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-6 mx-auto">
+              <GraduationCap className="text-amber-400" size={32} />
+            </div>
+            <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+              Conhecimento Compartilhado
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Cursos e ebooks para quem busca crescimento pessoal e profissional
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* Courses */}
+            <div>
+              <h3 className="text-2xl font-bold text-amber-400 mb-8 flex items-center">
+                <GraduationCap className="mr-3" size={28} />
+                Meus Cursos
+              </h3>
+              <div className="space-y-6">
+                {projects.courses.map((course, index) => (
+                  <motion.div
+                    key={course.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-amber-500/30 transition-all duration-300"
+                  >
+                    <div className="flex items-start">
+                      <div className="flex-1">
+                        <h4 className="text-xl font-bold text-white mb-1">{course.title}</h4>
+                        <p className="text-slate-300 mb-4">{course.description}</p>
+                        <div className="flex flex-wrap gap-3">
+                          <span className="px-3 py-1 bg-amber-500/10 text-amber-300 rounded-full text-sm">
+                            {course.duration}
+                          </span>
+                          <span className="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-sm">
+                            Nível: {course.level}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="ml-4 flex-shrink-0">
+                        <div className="w-24 h-16 bg-slate-700 rounded-lg overflow-hidden">
+                          <img 
+                            src={course.image} 
+                            alt={course.title}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Ebooks */}
+            <div>
+              <h3 className="text-2xl font-bold text-amber-400 mb-8 flex items-center">
+                <BookOpen className="mr-3" size={28} />
+                Meus Ebooks
+              </h3>
+              <div className="space-y-6">
+                {projects.ebooks.map((ebook, index) => (
+                  <motion.div
+                    key={ebook.id}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-amber-500/30 transition-all duration-300"
+                  >
+                    <div className="flex items-start">
+                      <div className="flex-shrink-0 mr-4">
+                        <div className="w-24 h-36 bg-slate-700 rounded-lg overflow-hidden border-2 border-amber-500/20">
+                          <img 
+                            src={ebook.cover} 
+                            alt={ebook.title}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="text-xl font-bold text-white mb-1">{ebook.title}</h4>
+                        <p className="text-slate-300 mb-4">{ebook.description}</p>
+                        <div className="flex items-center">
+                          <span className="px-3 py-1 bg-slate-700 text-slate-300 rounded-full text-sm">
+                            {ebook.pages} páginas
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Life Section */}
+      <section id="life" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-6 mx-auto">
+              <Heart className="text-amber-400" size={32} />
+            </div>
+            <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+              Minha Jornada
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Momentos que moldaram minha visão e propósito
+            </p>
+          </motion.div>
+
+          <div className="max-w-3xl mx-auto space-y-12">
+            {projects.life.map((item, index) => (
+              <motion.div
+                key={item.year}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2 }}
+                className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center`}
+              >
+                <div className="md:w-1/2 mb-6 md:mb-0">
+                  <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+                    <img 
+                      src={item.image} 
+                      alt={item.title}
+                      className="w-full h-64 object-cover"
+                    />
+                  </div>
+                </div>
+                <div className={`md:w-1/2 md:px-8 text-center ${index % 2 === 0 ? 'md:text-left' : 'md:text-right'}`}>
+                  <div className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 mb-4">
+                    <span className="text-amber-400 font-medium text-lg">{item.year}</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-amber-400 mb-3">{item.title}</h3>
+                  <p className="text-slate-300">{item.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-12"
+          >
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-6 mx-auto">
+              <MessageCircle className="text-amber-400" size={32} />
+            </div>
+            <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+              Conecte-se Comigo
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto">
+              Estou sempre aberto a novos projetos, colaborações e conversas significativas
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-amber-500/30 transition-all duration-300"
+            >
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-green-500/10 mb-6 mx-auto">
+                <MessageCircle className="text-green-400" size={28} />
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-green-400">WhatsApp</h3>
+              <a 
+                href={`https://wa.me/${contactInfo.whatsapp.replace(/\s+/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 hover:text-green-300 transition-colors block mb-2"
+              >
+                +{contactInfo.whatsapp}
+              </a>
+              <p className="text-slate-400 mb-4">Mensagem direta para conversas e projetos</p>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => window.open(`https://wa.me/${contactInfo.whatsapp.replace(/\s+/g, '')}`, '_blank')}
+                className="bg-green-500 hover:bg-green-400 text-slate-900 font-bold py-2 px-6 rounded-lg text-sm transition-all duration-300 inline-flex items-center mx-auto"
+              >
+                <MessageCircle className="mr-2" size={16} />
+                Enviar Mensagem
+              </motion.button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-amber-500/30 transition-all duration-300"
+            >
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-blue-500/10 mb-6 mx-auto">
+                <Phone className="text-blue-400" size={28} />
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-blue-400">Redes Sociais</h3>
+              <p className="text-slate-400 mb-4">Acompanhe meu conteúdo e jornada digital</p>
+              
+              <div className="space-y-4">
+                {socialLinks.slice(0, 3).map((social, index) => (
+                  <motion.a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    whileHover={{ x: 5 }}
+                    className="block w-full p-3 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-all duration-300 text-slate-300"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center">
+                        <social.icon className={`mr-3 text-${social.name.toLowerCase() === 'youtube' ? 'red' : social.name.toLowerCase() === 'linkedin' ? 'blue' : 'blue'}-500`} size={20} />
+                        <span className="font-medium">{social.name}</span>
+                      </div>
+                      <ExternalLink size={16} className="text-slate-400" />
+                    </div>
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="mt-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-6 max-w-2xl mx-auto"
+            >
+              <h3 className="text-xl font-bold text-amber-400 mb-2">Siga-me nas Redes</h3>
+              <p className="text-slate-300 mb-4">
+                Compartilho conteúdo sobre tecnologia, finanças e estilo de vida sem formalidades
+              </p>
+              <div className="flex justify-center gap-4 flex-wrap">
+                {socialLinks.map((social, index) => (
+                  <motion.a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`p-4 rounded-xl bg-slate-800 hover:bg-${social.name.toLowerCase() === 'youtube' ? 'red' : social.name.toLowerCase() === 'linkedin' ? 'blue' : social.name.toLowerCase() === 'facebook' ? 'blue' : 'green'}-500/20 transition-all duration-300`}
+                  >
+                    <social.icon size={24} className={`text-${social.name.toLowerCase() === 'youtube' ? 'red' : social.name.toLowerCase() === 'linkedin' ? 'blue' : social.name.toLowerCase() === 'facebook' ? 'blue' : 'green'}-400`} />
+                    <span className="sr-only">{social.name}</span>
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 border-t border-slate-800 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="md:col-span-1">
+              <div className="flex items-center space-x-2 mb-4">
+                <div className="bg-amber-500 text-slate-900 rounded-lg p-1.5">
+                  <span className="font-bold text-xl">G$T</span>
+                </div>
+                <span className="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-yellow-500">
+                  GRANA SEM TERNO
+                </span>
+              </div>
+              <p className="text-slate-400 mb-4">
+                Criando valor através da tecnologia e conhecimento compartilhado.
+              </p>
+              <div className="flex space-x-4">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full bg-slate-800 text-slate-400 hover:text-amber-400 hover:bg-slate-700 transition-all duration-300"
+                  >
+                    <social.icon size={20} />
+                    <span className="sr-only">{social.name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+            
+            <div className="md:col-span-1">
+              <h3 className="text-lg font-bold text-amber-400 mb-4">Links Rápidos</h3>
+              <ul className="space-y-2">
+                {['home', 'apps', 'sites', 'courses', 'ebooks', 'life', 'contact'].map((section) => (
+                  <li key={section}>
+                    <button
+                      onClick={() => scrollToSection(section)}
+                      className="text-slate-400 hover:text-amber-400 transition-colors"
+                    >
+                      {section === 'home' ? 'Início' : section.charAt(0).toUpperCase() + section.slice(1)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="md:col-span-1">
+              <h3 className="text-lg font-bold text-amber-400 mb-4">Contato</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start">
+                  <Phone className="text-amber-400 mr-3 mt-1 flex-shrink-0" size={18} />
+                  <span className="text-slate-400">+{contactInfo.whatsapp}</span>
+                </li>
+                <li className="flex items-start">
+                  <Mail className="text-amber-400 mr-3 mt-1 flex-shrink-0" size={18} />
+                  <span className="text-slate-400">contato@granasemterno.com</span>
+                </li>
+                <li className="flex items-start">
+                  <MapPin className="text-amber-400 mr-3 mt-1 flex-shrink-0" size={18} />
+                  <span className="text-slate-400">Angola</span>
+                </li>
+                <li className="flex items-start mt-4">
+                  <MessageCircle className="text-green-400 mr-3 mt-1 flex-shrink-0" size={18} />
+                  <a 
+                    href={`https://wa.me/${contactInfo.whatsapp.replace(/\s+/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-green-400 hover:text-green-300 transition-colors font-medium"
+                  >
+                    Enviar mensagem no WhatsApp
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-800 mt-8 pt-8 text-center text-slate-500">
+            <p>
+              &copy; {new Date().getFullYear()} GRANA SEM TERNO. Todos os direitos reservados.
+            </p>
+            <p className="mt-2 text-sm">
+              Criado com paixão e propósito • Tecnologia que transforma vidas
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
